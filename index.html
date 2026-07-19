@@ -623,7 +623,7 @@ footer .heart-tiny{ display:inline-block; animation:heartbeat 1.6s ease-in-out i
   <!-- ================================================
        TIMELINE
        ================================================ -->
-  <!-- <section id="timeline">
+  <section id="timeline">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">The origin story</span>
@@ -632,27 +632,27 @@ footer .heart-tiny{ display:inline-block; animation:heartbeat 1.6s ease-in-out i
       <div class="timeline-list">
         <div class="t-item reveal">
           <div class="t-icon">👀</div>
-          <div class="t-body"><span>Scene 01</span><h3>First Meet</h3><p>The moment the plot twist started.</p></div>
+          <div class="t-body"><span></span><h3>First Meet</h3><p>The moment the plot twist started.</p></div>
         </div>
         <div class="t-item reveal">
           <div class="t-icon">🍜</div>
-          <div class="t-body"><span>Scene 02</span><h3>First Date</h3><p>Nervous laughs, terrible jokes, 10/10 would repeat.</p></div>
+          <div class="t-body"><span></span><h3>First Date</h3><p>Nervous laughs, bad jokes, 10/10 would repeat, unforgettable moment where I confessed my heart to her..</p></div>
         </div>
         <div class="t-item reveal">
           <div class="t-icon">🚗</div>
-          <div class="t-body"><span>Scene 03</span><h3>Random Adventure</h3><p>No plan, no map, best day anyway.</p></div>
+          <div class="t-body"><span></span><h3>Kerinci Adventure</h3><p>The first time in my life, lots of memories, funny incidents, she cared for me, took care of me when I was sick, a trip that will never be forgotten, still the best day.</p></div>
         </div>
-        <div class="t-item reveal">
+        <!-- <div class="t-item reveal">
           <div class="t-icon">🎬</div>
-          <div class="t-body"><span>Scene 04</span><h3>Movie Night</h3><p>Half the movie, all the popcorn, zero regrets.</p></div>
-        </div>
+          <div class="t-body"><span></span><h3>Movie Night</h3><p>Half the movie, all the popcorn, zero regrets.</p></div>
+        </div> -->
         <div class="t-item reveal">
           <div class="t-icon">✨</div>
-          <div class="t-body"><span>Scene 05</span><h3>Future...</h3><p>Still loading — and that's the fun part.</p></div>
+          <div class="t-body"><span></span><h3>Future...</h3><p>Still loading — and that's the fun part.</p></div>
         </div>
       </div>
     </div>
-  </section> -->
+  </section>
 
   <!-- ================================================
        GALLERY HIGHLIGHT (large featured, crossfade)
@@ -751,6 +751,9 @@ footer .heart-tiny{ display:inline-block; animation:heartbeat 1.6s ease-in-out i
   <p>Built from too many memories <span class="heart-tiny">❤️</span></p>
 </footer>
 
+<!-- Lagu yang akan diputar saat love di-klik -->
+<audio id="bg-music" src="anchor.mp3" preload="auto" loop></audio>
+
 <script>
 /* =========================================================
    KONFIGURASI FOTO — ubah angka di sini untuk menyesuaikan
@@ -804,10 +807,16 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     }
   }
 
+  const bgMusic = document.getElementById('bg-music');
+
   heartWrap.addEventListener('click', () => {
     if (heartWrap.classList.contains('burst')) return;
     heartWrap.classList.add('burst');
     burstAt();
+
+    bgMusic.volume = 0.6;
+    bgMusic.play().catch(() => { /* diamkan kalau browser tetap block autoplay */ });
+    
     // spawn a floating bird + love drifting up while intro closes
     spawnFloaty('bird', true);
     spawnFloaty('heart', true);
